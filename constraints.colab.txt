@@ -1,0 +1,2 @@
+# This will require runtime reload
+pyarrow>=24.0.0

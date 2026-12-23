@@ -1,0 +1,49 @@
+{
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj", "k_proj", "v_proj", "o_proj",
+      "in_proj_qkv", "in_proj_z", "in_proj_a", "in_proj_b", "out_proj",
+      "gate_proj", "up_proj", "down_proj"
+    ]
+  },
+  "dpo": {
+    "beta": 0.1,
+    "beta_ablation": 0.3,
+    "learning_rate": 1.5e-5,
+    "per_device_batch_size": 1,
+    "gradient_accumulation": 4,
+    "loss_type": "sigmoid",
+    "max_length": 1024,
+    "precompute_ref_log_probs": false,
+    "initial_scale": 128.0
+  },
+  "grpo": {
+    "learning_rate": 1e-5,
+    "rollout_batch": 32,
+    "per_device_batch_size": 2,
+    "gradient_accumulation": 16,
+    "num_iterations": 1,
+    "loss_type": "grpo",
+    "kl_beta": 0.0,
+    "scale_rewards": "group",
+    "initial_scale": 16.0,
+    "save_steps": 8,
+    "save_total_limit": 2
+  },
+  "common": {
+    "epochs": 1,
+    "warmup_steps": 4,
+    "scheduler": "cosine",
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.0,
+    "fp16": true,
+    "bf16": false,
+    "gradient_checkpointing": false,
+    "logging_steps": 1,
+    "optim": "adamw_torch_fused",
+    "dataloader_num_workers": 0
+  }
+}
